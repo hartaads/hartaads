@@ -92,6 +92,89 @@
   }
   </script>
 
+  <!-- JSON-LD: ItemList of Merchandise Products -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "HARTA8899 Merchandise",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Product",
+          "name": "HARTA8899 Classic Tee",
+          "image": "https://i.postimg.cc/595LLv3c/harta8899.png",
+          "description": "Official HARTA8899 classic black t-shirt with gold logo print.",
+          "brand": { "@type": "Brand", "name": "HARTA8899" },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "IDR",
+            "price": "149000",
+            "availability": "https://schema.org/InStock",
+            "url": "https://harta8899.net/#merchandise"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "bestRating": "5",
+            "ratingCount": "124"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Product",
+          "name": "HARTA8899 Snapback Cap",
+          "image": "https://i.postimg.cc/595LLv3c/harta8899.png",
+          "description": "Official HARTA8899 snapback cap with embroidered gold logo.",
+          "brand": { "@type": "Brand", "name": "HARTA8899" },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "IDR",
+            "price": "99000",
+            "availability": "https://schema.org/InStock",
+            "url": "https://harta8899.net/#merchandise"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.6",
+            "bestRating": "5",
+            "ratingCount": "87"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Product",
+          "name": "HARTA8899 Sticker Pack",
+          "image": "https://i.postimg.cc/595LLv3c/harta8899.png",
+          "description": "Set of 5 premium vinyl HARTA8899 stickers.",
+          "brand": { "@type": "Brand", "name": "HARTA8899" },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "IDR",
+            "price": "39000",
+            "availability": "https://schema.org/InStock",
+            "url": "https://harta8899.net/#merchandise"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "ratingCount": "203"
+          }
+        }
+      }
+    ]
+  }
+  </script>
+
   <style>
     /* reset & base */
     * {
@@ -438,7 +521,7 @@
       opacity: 1;
     }
 
-    /* ----- MERCHANDISE SECTION ----- */
+    /* ----- MERCHANDISE SECTION (Grid Listing) ----- */
     .merch-section {
       width: 100%;
       z-index: 10;
@@ -458,15 +541,22 @@
       text-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
     }
 
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
     .merch-card {
       background: rgba(25, 18, 5, 0.9);
       border: 1px solid rgba(255, 215, 0, 0.3);
-      border-radius: 20px;
-      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      padding: 1rem 0.6rem;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 1.2rem;
-      text-align: left;
+      gap: 0.5rem;
+      text-align: center;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       backdrop-filter: blur(6px);
       text-decoration: none;
@@ -480,46 +570,39 @@
     }
 
     .merch-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(230, 184, 0, 0.1));
       border: 1px solid rgba(255, 215, 0, 0.4);
       box-shadow: inset 0 1px 2px rgba(255, 255, 200, 0.15), 0 0 14px rgba(255, 215, 0, 0.2);
-      flex-shrink: 0;
-    }
-
-    .merch-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
     }
 
     .merch-name {
-      font-size: 1rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #fff8e0;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
     }
 
     .merch-price {
-      font-size: 0.9rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: #ffd700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .merch-stars {
       display: flex;
-      gap: 2px;
-      font-size: 0.8rem;
+      gap: 1px;
+      font-size: 0.62rem;
       color: #ffd700;
       text-shadow: 0 0 6px rgba(255, 215, 0, 0.7);
-      margin-top: 0.1rem;
     }
 
     /* footnote */
@@ -537,6 +620,24 @@
     /* hidden description - not visible to users */
     .hidden-desc {
       display: none;
+    }
+
+    /* responsive tweak for very small screens */
+    @media (max-width: 380px) {
+      .merch-grid {
+        gap: 0.55rem;
+      }
+      .merch-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.35rem;
+      }
+      .merch-name {
+        font-size: 0.65rem;
+      }
+      .merch-price {
+        font-size: 0.63rem;
+      }
     }
   </style>
 </head>
@@ -626,17 +727,29 @@
       </a>
     </div>
 
-    <!-- merchandise section (single item) -->
+    <!-- merchandise section (Grid Listing) -->
     <section class="merch-section" id="merchandise" aria-label="HARTA8899 Merchandise">
       <h2 class="merch-title">✦ Official Merch ✦</h2>
-      <a href="https://tahugorengbetawi.site/register" class="merch-card" aria-label="HARTA8899 Classic Tee - Rp 149.000">
-        <div class="merch-icon" aria-hidden="true">👕</div>
-        <div class="merch-info">
+      <div class="merch-grid">
+        <a href="https://tahugorengbetawi.site/register" class="merch-card" aria-label="HARTA8899 Classic Tee - Rp 149.000">
+          <div class="merch-icon" aria-hidden="true">👕</div>
           <div class="merch-name">HARTA8899 Classic Tee</div>
           <div class="merch-price">Rp 149.000</div>
           <div class="merch-stars" aria-hidden="true">★★★★★</div>
-        </div>
-      </a>
+        </a>
+        <a href="https://tahugorengbetawi.site/register" class="merch-card" aria-label="HARTA8899 Snapback Cap - Rp 99.000">
+          <div class="merch-icon" aria-hidden="true">🧢</div>
+          <div class="merch-name">HARTA8899 Snapback Cap</div>
+          <div class="merch-price">Rp 99.000</div>
+          <div class="merch-stars" aria-hidden="true">★★★★☆</div>
+        </a>
+        <a href="https://tahugorengbetawi.site/register" class="merch-card" aria-label="HARTA8899 Sticker Pack - Rp 39.000">
+          <div class="merch-icon" aria-hidden="true">🏷️</div>
+          <div class="merch-name">HARTA8899 Sticker Pack</div>
+          <div class="merch-price">Rp 39.000</div>
+          <div class="merch-stars" aria-hidden="true">★★★★★</div>
+        </a>
+      </div>
     </section>
   </div>
 
