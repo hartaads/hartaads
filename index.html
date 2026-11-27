@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>HARTA8899 link in bio</title>
+  <meta name="description" content="Harta8899 is an Indonesian digital entertainment hub accessible via harta8899.net. The platform brings together a range of online gaming and interactive services in one place, designed for users seeking convenient access to diverse entertainment options.">
+  <meta name="keywords" content="Harta8899, harta8899 daftar, harta8899 login, harta8899 online, harta8899 link in bio">
+<meta name="twitter:title" content="HARTA8899 link in bio">
+<meta name="twitter:description" content="Harta8899 is an Indonesian digital entertainment hub accessible via harta8899.net. The platform brings together a range of online gaming and interactive services in one place, designed for users seeking convenient access to diverse entertainment options.">
+<meta property="og:title" content="HARTA8899 link in bio">
+<meta property="og:description" content="Harta8899 is an Indonesian digital entertainment hub accessible via harta8899.net. The platform brings together a range of online gaming and interactive services in one place, designed for users seeking convenient access to diverse entertainment options.">
+<meta name="robots" content="INDEX, FOLLOW">
+<meta name="Content-Type" content="text/html">
+<meta name="twitter:card" content="summary">
+<meta name="og:type" content="website">
+<meta name="author" content="HARTA8899">
+<meta property="og:image" content="https://i.postimg.cc/595LLv3c/harta8899.png">
+
+<link rel="icon" href="https://i.postimg.cc/4NN7c0y5/harta8899ico.png" type="image/gif">
+
+<meta property="og:site_name" content="HARTA8899">
+<meta name="twitter:site" content="HARTA8899">
+<meta name="twitter:image" content="https://i.postimg.cc/595LLv3c/harta8899.png">
+<meta property="og:image:alt" content="HARTA8899">
+<meta name="viewport" content="width=1280">
+<meta property="og:url" content="https://harta8899.net/">
+<link rel="canonical" href="https://harta8899.net/" />
+
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0a0a0f;
+      padding: 1.5rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ----- interactive background (canvas) ----- */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* main card */
+    .bio-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      backdrop-filter: blur(2px);
+      padding: 0.5rem;
+      border-radius: 48px;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.15));
+    }
+
+    /* ----- FEATURED IMAGE with MOVING glowing gold border ----- */
+    .avatar-wrapper {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    /* rotating conic gradient border – moving glow */
+    .avatar-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        #ffd700 15%,
+        #ffb347 25%,
+        #ffd700 35%,
+        transparent 50%,
+        transparent 65%,
+        #ffd700 80%,
+        #ffb347 90%,
+        #ffd700 100%
+      );
+      animation: rotateBorder 4s linear infinite;
+      z-index: 1;
+      pointer-events: none;
+      filter: blur(2px) drop-shadow(0 0 12px gold);
+    }
+
+    /* soft inner glow / pulse */
+    .avatar-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+      animation: pulseGlow 2.5s ease-in-out infinite alternate;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(6px);
+    }
+
+    .avatar-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0a0a0f;
+      position: relative;
+      z-index: 2;
+      background: #1a1a1a;
+      transition: transform 0.2s ease;
+    }
+
+    .avatar-wrapper:hover .avatar-img {
+      transform: scale(1.02);
+    }
+
+    .avatar-wrapper:hover::before {
+      filter: blur(3px) drop-shadow(0 0 24px gold);
+    }
+
+    /* ----- BUTTONS: GOLD→DARK-GOLD GRADIENT + MOVING GLOWING BORDER ----- */
+    .buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .glow-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem 1.2rem;
+      /* GRADIENT GOLD → DARK GOLD BACKGROUND */
+      background: linear-gradient(145deg, #ffd966 0%, #e6b800 20%, #b38f00 50%, #7a5f00 80%, #4a3a00 100%);
+      border: 2px solid rgba(255, 215, 0, 0.8);
+      border-radius: 60px;
+      color: #1a1400;            /* dark text for contrast on gold */
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 200, 0.6);
+      backdrop-filter: blur(8px);
+    }
+
+    /* moving conic-gradient border overlay (gold glow) */
+    .glow-btn::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 60px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        #ffd700 15%,
+        #ffe066 25%,
+        #ffd700 35%,
+        transparent 50%,
+        transparent 65%,
+        #ffd700 80%,
+        #ffe066 90%,
+        #ffd700 100%
+      );
+      animation: rotateBorder 4s linear infinite;
+      z-index: 0;
+      opacity: 0.85;
+      filter: blur(3px);
+      pointer-events: none;
+    }
+
+    /* soft outer glow pulse */
+    .glow-btn::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 60px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, transparent 70%);
+      animation: pulseGlow 2.5s ease-in-out infinite alternate;
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(8px);
+    }
+
+    /* text stays crisp above the moving border */
+    .glow-btn span {
+      position: relative;
+      z-index: 5;
+      text-shadow: 0 1px 2px rgba(255, 255, 200, 0.5);
+    }
+
+    /* hover effects – brighter glow, slight scale */
+    .glow-btn:hover {
+      background: linear-gradient(145deg, #ffe680 0%, #f0c000 20%, #c9a000 50%, #8a6d00 80%, #5c4800 100%);
+      border-color: #ffea80;
+      transform: scale(1.02);
+      color: #0a0800;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5), inset 0 2px 4px rgba(255, 255, 200, 0.9);
+    }
+
+    .glow-btn:hover::before {
+      filter: blur(4px);
+      opacity: 1;
+    }
+
+    .glow-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ----- keyframes for moving border & glow ----- */
+    @keyframes rotateBorder {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        opacity: 0.4;
+        transform: scale(0.98);
+      }
+      100% {
+        opacity: 0.9;
+        transform: scale(1.02);
+      }
+    }
+
+    /* footnote */
+    .footnote {
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      color: #aaa;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* hidden description - not visible to users */
+    .hidden-desc {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- hidden original description of Harta8899 (source visibility only) -->
+  <div class="hidden-desc" aria-hidden="true" style="display:none;">
+    Harta8899 serves as a centralized online entertainment destination for Indonesian users, reachable at harta8899.net. The site aggregates various digital gaming experiences and interactive offerings, aiming to provide a streamlined and accessible platform for its community of users.
+  </div>
+
+  <!-- interactive background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- main bio card -->
+  <div class="bio-card">
+    <!-- featured picture with moving glowing gold border -->
+    <div class="avatar-wrapper">
+      <img 
+        class="avatar-img" 
+        src="https://i.postimg.cc/4NN7c0y5/harta8899ico.png" 
+        alt="featured portrait"
+        loading="eager"
+      >
+    </div>
+
+    <!-- buttons: gold→dark-gold gradient background + moving glowing border -->
+    <div class="buttons">
+      <a 
+        href="https://tahugorengbetawi.site/register" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>Daftar</span>
+      </a>
+      <a 
+        href="https://tahugorengbetawi.site/register" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>Login</span>
+      </a>
+      <a 
+        href="https://tahugorengbetawi.site/register" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>Whatsapp</span>
+      </a>
+      <a 
+        href="https://secure.livechatenterprise.com/licence/14655558/v2/open_chat.cgi" 
+        class="glow-btn" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <span>Livechat</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- tiny hint -->
+  <div class="footnote">✦ Copyright 2026 · HARTA8899 ✦</div>
+
+  <!-- interactive background: particle network with mouse influence -->
+  <script>
+    (function() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width, height;
+      let particles = [];
+      const PARTICLE_COUNT = 80;
+      const MAX_DISTANCE = 140;
+      const MOUSE_RADIUS = 180;
+
+      let mouse = { x: -1000, y: -1000, active: false };
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles();
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.6;
+          this.vy = (Math.random() - 0.5) * 0.6;
+          this.baseRadius = Math.random() * 2.2 + 1.2;
+          this.radius = this.baseRadius;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 1 || this.x > width - 1) {
+            this.vx *= -1;
+            this.x = Math.min(Math.max(this.x, 1), width - 1);
+          }
+          if (this.y < 1 || this.y > height - 1) {
+            this.vy *= -1;
+            this.y = Math.min(Math.max(this.y, 1), height - 1);
+          }
+
+          if (mouse.active) {
+            const dx = this.x - mouse.x;
+            const dy = this.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < MOUSE_RADIUS && dist > 0.001) {
+              const force = (1 - dist / MOUSE_RADIUS) * 1.2;
+              const angle = Math.atan2(dy, dx);
+              this.vx += Math.cos(angle) * force * 0.2;
+              this.vy += Math.sin(angle) * force * 0.2;
+              const maxSpeed = 1.8;
+              const speed = Math.hypot(this.vx, this.vy);
+              if (speed > maxSpeed) {
+                this.vx = (this.vx / speed) * maxSpeed;
+                this.vy = (this.vy / speed) * maxSpeed;
+              }
+            }
+          }
+
+          this.vx *= 0.998;
+          this.vy *= 0.998;
+
+          if (Math.abs(this.vx) < 0.02 && Math.random() < 0.01) {
+            this.vx += (Math.random() - 0.5) * 0.1;
+          }
+          if (Math.abs(this.vy) < 0.02 && Math.random() < 0.01) {
+            this.vy += (Math.random() - 0.5) * 0.1;
+          }
+
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const distToMouse = mouse.active ? Math.hypot(dx, dy) : Infinity;
+          if (mouse.active && distToMouse < MOUSE_RADIUS * 1.2) {
+            this.radius = this.baseRadius + 1.0 * (1 - distToMouse / (MOUSE_RADIUS * 1.2));
+          } else {
+            this.radius = this.baseRadius;
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          const gradient = ctx.createRadialGradient(this.x, this.y, 1, this.x, this.y, this.radius * 2);
+          gradient.addColorStop(0, 'rgba(255, 230, 120, 0.9)');
+          gradient.addColorStop(1, 'rgba(255, 200, 50, 0.25)');
+          ctx.fillStyle = gradient;
+          ctx.fill();
+          ctx.shadowColor = 'rgba(255, 215, 0, 0.6)';
+          ctx.shadowBlur = 12;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function drawLines() {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const p1 = particles[i];
+            const p2 = particles[j];
+            const dx = p1.x - p2.x;
+            const dy = p1.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < MAX_DISTANCE) {
+              const opacity = 0.25 * (1 - dist / MAX_DISTANCE) + 0.05;
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(255, 215, 0, ${opacity})`;
+              ctx.lineWidth = 0.8;
+              ctx.shadowColor = 'rgba(255, 215, 0, 0.3)';
+              ctx.shadowBlur = 8;
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+            }
+          }
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        const gradient = ctx.createRadialGradient(width/2, height/2, 200, width/2, height/2, Math.max(width, height)*0.8);
+        gradient.addColorStop(0, '#0a0a0f');
+        gradient.addColorStop(1, '#040408');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, width, height);
+
+        particles.forEach(p => p.update());
+        drawLines();
+        particles.forEach(p => p.draw());
+
+        if (mouse.active) {
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, MOUSE_RADIUS * 0.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 215, 0, 0.02)';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, MOUSE_RADIUS, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 215, 0, 0.08)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      function onMouseMove(e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      }
+
+      function onMouseLeave() {
+        mouse.active = false;
+        mouse.x = -1000;
+        mouse.y = -1000;
+      }
+
+      function onTouchMove(e) {
+        if (e.touches.length) {
+          mouse.x = e.touches[0].clientX;
+          mouse.y = e.touches[0].clientY;
+          mouse.active = true;
+        }
+      }
+
+      function onTouchEnd() {
+        mouse.active = false;
+        mouse.x = -1000;
+        mouse.y = -1000;
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseleave', onMouseLeave);
+      window.addEventListener('touchmove', onTouchMove, { passive: true });
+      window.addEventListener('touchend', onTouchEnd);
+      window.addEventListener('touchcancel', onTouchEnd);
+
+      resizeCanvas();
+      animate();
+    })();
+  </script>
+</body>
+</html>
